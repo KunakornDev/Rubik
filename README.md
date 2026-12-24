@@ -1,30 +1,41 @@
-# รูบิคท่าเดียว
+# Rubik 3×3
 
-เว็บสอนแก้รูบิค 3x3 ด้วยท่าเดียว 4 จังหวะ คือ ขึ้น ปัด ลง กลับ (`R U R' U'` และมือซ้ายที่เป็นกระจก `L' U' L U`)
+เว็บสอนรูบิค 3×3 สองภาษา ไทยและอังกฤษ — https://kunakorndev.github.io/Rubik/
 
-## มีอะไรบ้าง
+A website that teaches the 3×3 Rubik's cube, in Thai and English.
 
-- **เรียน** ฝึกท่าก่อน แล้วเดิน 7 ขั้นจนเสร็จทั้งลูก มีเสียงพูดไทยสอนทีละขั้น คิวบ์ 3 มิติหมุนตามเสียง
-- **ฝึก** สุ่มเคสมาให้นึกก่อนเฉลย
-- **จับเวลา** มีสแครมเบิล เวลาดีที่สุด เฉลี่ย 5 และ 12 รอบ
-- **ต่อยอด** F2L 41 เคส, OLL 57 สูตร, PLL 21 สูตร
+## มีอะไรบ้าง / What is in it
 
-## วิธีแก้ทั้งลูก
+| | |
+|---|---|
+| **บทเรียน / Lessons** | 8 บท มีเสียงบรรยาย คิวบ์สามมิติหมุนตามจังหวะเสียง แล้วหยุดรอให้ทำตาม / Eight narrated lessons. The 3D cube turns in time with the voice, then waits for you. |
+| **ฝึก / Practice** | ดูเคส คิดเอง แล้วกดเฉลย / See a case, work it out, then check the answer. |
+| **จับเวลา / Timer** | สแครมเบิล จับเวลา ค่าเฉลี่ย 5 และ 12 ครั้ง / Scrambles, timing, averages of 5 and 12. |
+| **บทเสริม / Further lessons** | Cross, F2L 41, 2-look OLL/PLL, OLL 57, PLL 21 |
 
-| ขั้น | ทำอะไร | ใช้ท่ายังไง |
-|---|---|---|
-| 1 | กากบาทขาว | ยังไม่ต้องใช้ท่า |
-| 2 | มุมขาว | ทำท่าซ้ำจนมุมลงช่อง |
-| 3 | ขอบกลาง | `U` มือขวา หันลูก มือซ้าย |
-| 4 | กากบาทเหลือง | `F` มือขวา `F'` |
-| 5 | ขอบเหลืองตรงสี | `F` มือขวา 2 รอบ `F2` มือซ้าย `F` |
-| 6 | มุมอยู่ถูกที่ | มือขวา 3 รอบ `L'` มือขวา 3 รอบ `L` |
-| 7 | มุมหันถูกด้าน | พลิกคิวบ์ มือขวา 2 หรือ 4 รอบต่อมุม |
+ปุ่ม ไทย / EN มุมขวาบนเปลี่ยนทั้งตัวหนังสือและเสียงบรรยาย / The ไทย / EN switch at the top right changes both the text and the narration.
 
-ลองวิธีนี้กับคิวบ์สุ่ม 3,000 ลูกในโปรแกรมจำลอง แก้ครบทุกลูก เฉลี่ยราว 250 ท่า
+## ผลทดสอบวิธีแก้ / How the method was tested
 
-## เปิดใช้
+ทดสอบทุกสภาพที่เป็นไปได้ของแต่ละขั้น ด้วยโปรแกรมที่ทำตามกฎในบทเรียน / Every possible case of each step, checked by a program that follows the rules in the lessons.
 
-เป็นเว็บหน้าเดียว ไม่ต้อง build เปิดผ่านเว็บเซิร์ฟเวอร์หรือ GitHub Pages (เปิดไฟล์ตรงๆ จากเครื่อง เสียงจะไม่โหลด) ความคืบหน้าเก็บในเบราว์เซอร์ของแต่ละเครื่อง
+| ขั้น / Step | สภาพที่ทดสอบ / Cases | แก้ไม่ได้ / Failures | ท่าเฉลี่ย / Average turns |
+|---|--:|--:|--:|
+| 1 | 190,080 | 0 | 16 |
+| 2 | 136,080 | 0 | 58 |
+| 3 | 26,880 | 0 | 61 |
+| 4–7 | 62,208 | 0 | 116 |
 
-เสียงพูดสังเคราะห์ด้วย MakHamTTS Paradee จาก [PyThaiTTS](https://github.com/PyThaiNLP/PyThaiTTS) (Apache 2.0)
+คิวบ์สุ่มทั้งลูก 1,000,000 ลูก แก้ได้ทุกลูก เฉลี่ย 251 ท่า / 1,000,000 random cubes, all solved, 251 turns on average.
+
+## ไฟล์ / Files
+
+- `index.html` หน้าเว็บทั้งหมด ไม่ต้องติดตั้งหรือ build / the whole site, no build step
+- `art/` ภาพประกอบ / illustrations
+- `voice/th/`, `voice/en/` เสียงบรรยาย / narration
+
+เปิดในเครื่องตัวเอง / To run it locally: `python3 -m http.server`
+
+## เสียง / Voices
+
+เสียงสังเคราะห์ ไทย: MakHamTTS Paradee จาก [PyThaiTTS](https://github.com/PyThaiNLP/PyThaiTTS), อังกฤษ: [Kokoro](https://github.com/hexgrad/kokoro) (Apache 2.0) / Synthetic voices.
