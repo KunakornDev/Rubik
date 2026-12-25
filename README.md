@@ -13,6 +13,8 @@ A website that teaches the 3×3 Rubik's cube, in Thai and English.
 | **จับเวลา / Timer** | สแครมเบิล จับเวลา ค่าเฉลี่ย 5 และ 12 ครั้ง / Scrambles, timing, averages of 5 and 12. |
 | **บทเสริม / Further lessons** | Cross, F2L 41, 2-look OLL/PLL, OLL 57, PLL 21 |
 
+ปุ่มเสียงมุมขวาบน เปิดหรือปิดเสียงหมุนคิวบ์ และเลือกเพลงคลอญี่ปุ่นได้ 4 เพลง / The sound button at the top right turns the cube's turning sound on or off and offers four pieces of Japanese background music.
+
 ปุ่ม ไทย / EN มุมขวาบนเปลี่ยนทั้งตัวหนังสือและเสียงบรรยาย / The ไทย / EN switch at the top right changes both the text and the narration.
 
 ## ผลทดสอบวิธีแก้ / How the method was tested
@@ -33,9 +35,23 @@ A website that teaches the 3×3 Rubik's cube, in Thai and English.
 - `index.html` หน้าเว็บทั้งหมด ไม่ต้องติดตั้งหรือ build / the whole site, no build step
 - `art/` ภาพประกอบ / illustrations
 - `voice/th/`, `voice/en/` เสียงบรรยาย / narration
+- `music/` เพลงคลอ / background music
 
 เปิดในเครื่องตัวเอง / To run it locally: `python3 -m http.server`
 
 ## เสียง / Voices
 
 เสียงสังเคราะห์ ไทย: MakHamTTS Paradee จาก [PyThaiTTS](https://github.com/PyThaiNLP/PyThaiTTS), อังกฤษ: [Kokoro](https://github.com/hexgrad/kokoro) (Apache 2.0) / Synthetic voices.
+
+## เพลงคลอ / Music
+
+เสียงโคโตะและขลุ่ยสังเคราะห์ด้วยโปรแกรม ทำขึ้นสำหรับเว็บนี้ / Synthetic koto and flute, made for this site.
+
+| ไฟล์ / File | ทำนอง / Melody |
+|---|---|
+| `sakura.mp3` | さくらさくら เพลงพื้นบ้านสมัยเอโดะ / Edo-period folk song |
+| `kojo.mp3` | 荒城の月 滝廉太郎 (1901) ฉบับทำนองของ 山田耕筰 / Taki Rentarō, in Yamada Kōsaku's version |
+| `edo.mp3` | 江戸子守唄 เพลงพื้นบ้านสมัยเอโดะ / Edo-period folk song |
+| `niwa.mp3` | แต่งใหม่ / newly written |
+
+เสียงหมุนคิวบ์สร้างด้วยโค้ดใน `index.html` ไม่มีไฟล์เสียง / The turning sound is made by code in `index.html`, not a file.
