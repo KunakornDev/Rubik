@@ -47,4 +47,6 @@ A website that teaches the 3×3 Rubik's cube, in Thai and English.
 
 `sakura.mp3` さくらさくら เพลงพื้นบ้านญี่ปุ่นสมัยเอโดะ เสียงโคโตะสังเคราะห์ด้วยโปรแกรม ทำขึ้นสำหรับเว็บนี้ / An Edo-period folk song on a synthetic koto, made for this site.
 
+`sakura-low.mp3` เพลงเดียวกันที่เบาลงเหลือ 25% ใช้ตอนมีเสียงบรรยายบน iPhone ซึ่งไม่ยอมให้เว็บปรับความดังเพลง ถ้าเปลี่ยนเพลงต้องทำไฟล์นี้ใหม่ด้วย / The same song at 25%, used during narration on an iPhone, which does not let a page change the music volume. Remake it if the song changes.
+
 เสียงหมุนคิวบ์สร้างด้วยโค้ดใน `index.html` ไม่มีไฟล์เสียง / The turning sound is made by code in `index.html`, not a file.
