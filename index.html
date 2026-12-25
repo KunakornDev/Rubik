@@ -291,7 +291,7 @@ async function say(n,id,text,my,cap,on){const [o,l,d,ph]=VO[lang][n][id];let iv=
  }finally{clearInterval(iv)}}
 /* sound: one switch for the music and the turning of the cube. The music is a plain audio element, like the voice, so a phone in silent mode plays it too;
    the turning is made here from noise and short plastic knocks. A browser allows sound only after a tap, so the first tap anywhere starts it, and the button shows what is really playing */
-const SND=(()=>{const M=$('mu'),AC=window.AudioContext||window.webkitAudioContext;let want=1,ctx=null,at0=-1e9,hit=null,dt=0,iv=0;try{want=localStorage.getItem('cubesnd')=='0'?0:1}catch{}
+const SND=(()=>{const M=$('mu'),AC=window.AudioContext||window.webkitAudioContext;let want=1,ctx=null,at0=-1e9,hit=null,dt=0,iv=0,can=true,G=null;try{want=localStorage.getItem('cubesnd')=='0'?0:1}catch{}
  function open(){if(!AC)return;if(!ctx)ctx=new AC();if(ctx.state!='running'){at0=performance.now();const p=ctx.resume();if(p)p.catch(()=>{})}}
  function cut(id){if(!hit||id!=null&&hit.id!=id)return;const {g,s}=hit,t=ctx.currentTime;hit=null;g.gain.setTargetAtTime(0,t,.012);try{s.stop(t+.08)}catch{}}
  function turn(ms,m,id){if(!want||!ctx||document.hidden||ctx.state!='running'&&performance.now()-at0>400)return;cut();
@@ -301,15 +301,20 @@ const SND=(()=>{const M=$('mu'),AC=window.AudioContext||window.webkitAudioContex
   const knock=(t,g)=>{const i0=Math.floor(t*R),j=1+.07*r();for(const [f,q,a] of[[290,.026,.5],[1150,.011,.75],[2300,.0065,.6],[3850,.004,.4],[6000,.002,.25]]){const w=2*Math.PI*f*j*(1+.03*r())/R,n=Math.min(d.length-i0,Math.floor(q*7*R));for(let i=0;i<n;i++)d[i0+i]+=a*g*Math.sin(w*i)*Math.exp(-i/(q*R))*Math.min(1,i/12)}for(let i=0,n=Math.floor(.002*R);i<n;i++)d[i0+i]+=r()*g*.35*(1-i/n)};
   if(!all){const e=.24*(1+.15*r());if(L){knock(0,e*.16);if(two)knock(D*.5,e*.35)}knock(D*.93,e);knock(D*.93+.011+.006*Math.random(),e*.38)}
   const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.connect(g);g.connect(ctx.destination);s.start();hit={s,g,id};s.onended=()=>{if(hit&&hit.s==s)hit=null}}
- function draw(){const on=!M.paused;$('sb').setAttribute('aria-pressed',on);$('sb').lastChild.textContent=u('snd')+u(on?'on':'off')}
+ const live=()=>!M.paused&&!(G&&ctx.state!='running');
+ function draw(){const on=live();$('sb').setAttribute('aria-pressed',on);$('sb').lastChild.textContent=u('snd')+u(on?'on':'off')}
  const play=()=>{open();if(M.error)M.load();if(M.paused){const p=M.play();if(p)p.catch(()=>{if(M.error)M.pause();draw()})}};
  const wake=e=>{if(e.type=='keydown'&&e.key!=' '&&e.key!='Enter')return;if(want&&!document.hidden&&!(e.target.closest&&e.target.closest('#sb')))play()};for(const e of['touchend','click','keydown'])addEventListener(e,wake,true);
- $('sb').onclick=()=>{want=M.paused?1:0;try{localStorage.setItem('cubesnd',want)}catch{}if(want)play();else{M.pause();cut()}};
+ $('sb').onclick=()=>{want=live()?0:1;try{localStorage.setItem('cubesnd',want)}catch{}if(want)play();else{M.pause();cut()}};
  for(const e of['play','pause','error'])M.addEventListener(e,draw);
- /* the music steps back while the voice speaks; a phone that ignores volume keeps the file's own level, which is already below the voice */
- const fade=v=>{clearInterval(iv);iv=setInterval(()=>{const d=v-M.volume;if(Math.abs(d)<.03){M.volume=v;clearInterval(iv)}else M.volume=Math.max(0,Math.min(1,M.volume+d*.25));if(!settable)clearInterval(iv)},40)};
- M.volume=.5;const settable=M.volume==.5;M.volume=1;
- A.addEventListener('playing',()=>{clearTimeout(dt);fade(.4)});for(const e of['pause','ended'])A.addEventListener(e,()=>{clearTimeout(dt);dt=setTimeout(()=>fade(1),900)});
+ /* while a lesson is being taught aloud the music drops to a quarter, stays there between sentences, and comes back slowly once the teaching stops.
+    An iPhone ignores the volume of an audio element (it reads back as 1 a moment later), so there the music goes through a gain instead */
+ const LOW=.25;M.volume=.5;setTimeout(()=>{can=M.volume==.5;M.volume=1},80);
+ function level(v){if(can){clearInterval(iv);iv=setInterval(()=>{const d=v-M.volume;if(Math.abs(d)<.02){M.volume=v;clearInterval(iv)}else M.volume=Math.max(0,Math.min(1,M.volume+d*(d<0?.3:.08)))},40);return}
+  if(!G){if(v==1||!ctx||ctx.state!='running')return;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}try{const n=ctx.createMediaElementSource(M);G=ctx.createGain();n.connect(G);G.connect(ctx.destination);ctx.onstatechange=draw}catch{return}}
+  const t=ctx.currentTime;G.gain.cancelScheduledValues(t);G.gain.setTargetAtTime(v,t,v<1?.12:.5)}
+ const rest=()=>{clearTimeout(dt);dt=setTimeout(()=>tst=='run'&&O.v?rest():level(1),700)};
+ for(const e of['play','playing'])A.addEventListener(e,()=>{if(O.v){clearTimeout(dt);level(LOW)}});for(const e of['pause','ended'])A.addEventListener(e,rest);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){M.pause();if(ctx)ctx.suspend()}else if(want&&ctx)play()});
  return{turn,cut,draw}})();
 const title=(l,i)=>{const s=steps(l.id);for(let k=i;k>=0;k--)if(s[k].h)return s[k].h;return Lt(l)};
