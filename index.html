@@ -27,6 +27,43 @@ p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;touc
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<!-- หน้ารหัสผ่าน / password page. It only keeps casual visitors out: the files themselves are public. -->
+<style>
+html.locked,html.locked body{overflow:hidden}html.locked body{visibility:hidden}
+#gate{position:fixed;inset:0;z-index:2147483647;overflow:auto;display:grid;place-items:center;padding:24px;background:#f8eacc;color:#16294a;font:16px/1.7 "IBM Plex Sans Thai","Noto Sans Thai",Thonburi,sans-serif}
+#gate form{width:100%;max-width:320px;display:grid;gap:12px}
+#gate h1{font:600 30px/1.35 "Noto Serif Thai",Georgia,serif;margin:0 0 8px}
+#gate input,#gate button{font:inherit;width:100%;min-height:48px;border:1px solid #16294a;border-radius:0;padding:0 14px;margin:0}
+#gate input{background:#fef7e6;color:#16294a}#gate button{background:#16294a;color:#fef7e6;font-weight:600;cursor:pointer}#gate button:disabled{opacity:.6}
+#gate :focus-visible{outline:3px solid #ad3527;outline-offset:2px}#gate p{margin:0;min-height:1.7em;color:#ad3527}
+</style>
+<script>
+(()=>{
+ const SALT='db92da65bfad9b25b0fffd7400e38016',HASH='a62924fd71563da3ed7d014c121fc1371d925197a58a733b825e831dac773d2b',KEY='cubegate',root=document.documentElement;
+ try{if(localStorage.getItem(KEY)==HASH)return}catch{}
+ let en=false;try{en=localStorage.getItem('cubelang')=='en'}catch{}
+ const t=(th,e)=>en?e:th;
+ root.classList.add('locked');
+ /* the page behind must not hear taps or keys (music, timer) until it is open */
+ const EV=['touchend','click','keydown','keyup'],stop=e=>e.stopImmediatePropagation();
+ for(const e of EV)addEventListener(e,stop,true);
+ const g=document.createElement('div');g.id='gate';
+ g.innerHTML=`<form><h1>${t('รูบิค 3×3','Rubik 3×3')}</h1><label for="gp">${t('ใส่รหัสผ่านเพื่อเข้าเว็บ','Enter the password to open this site')}</label><input id="gp" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-describedby="ge" required><button>${t('เข้าเว็บ','Open')}</button><p id="ge" role="alert"></p></form>`;
+ root.append(g);
+ const f=g.querySelector('form'),i=g.querySelector('input'),b=g.querySelector('button'),m=g.querySelector('p');
+ const hex=a=>[...new Uint8Array(a)].map(x=>x.toString(16).padStart(2,'0')).join('');
+ const hash=async p=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:200000,salt:Uint8Array.from(SALT.match(/../g),x=>parseInt(x,16))},k,256))};
+ f.onsubmit=async e=>{e.preventDefault();b.disabled=true;m.textContent='';
+  try{
+   if(await hash(i.value.trim().toLowerCase())==HASH){try{localStorage.setItem(KEY,HASH)}catch{}
+    for(const e of EV)removeEventListener(e,stop,true);g.remove();root.classList.remove('locked');return}
+   m.textContent=t('รหัสผ่านไม่ถูกต้อง ลองใหม่อีกครั้ง','Wrong password. Try again.');i.select();
+  }catch{m.textContent=t('เบราว์เซอร์นี้เปิดไม่ได้ ลองใช้ Chrome หรือ Safari','This browser cannot open the site. Try Chrome or Safari.')}
+  b.disabled=false};
+ i.focus();
+})();
+</script>
 </head>
 <body>
 <style>

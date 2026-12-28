@@ -4,6 +4,8 @@
 
 A website that teaches the 3×3 Rubik's cube, in Thai and English.
 
+เว็บมีหน้ารหัสผ่านกันคนทั่วไป แต่ไฟล์ใน repo นี้ยังเป็นสาธารณะ / The site asks for a password to keep casual visitors out; the files in this repo are still public.
+
 ## มีอะไรบ้าง / What is in it
 
 | | |
